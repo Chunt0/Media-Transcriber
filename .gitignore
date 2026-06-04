@@ -1,0 +1,55 @@
+# ===========================================================================
+#  Media-Transcription — never commit large, generated, or environment files
+# ===========================================================================
+
+# --- Virtualenv (7+ GB; recreate with ./setup.sh) ---
+.venv-transcribe/
+.venv/
+venv/
+env/
+
+# --- Pipeline results (downloads, slides, transcripts, run logs) ---
+output/
+
+# --- Downloaded model caches ---
+**/.ecapa_model/
+.cache/
+*.ckpt
+*.pt
+*.bin
+
+# --- Media files (source downloads & extracted audio), anywhere ---
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.aac
+*.opus
+*.mp3
+*.wav
+*.flac
+*.part
+*.ytdl
+
+# --- Old reference scripts: keep the .py source, drop their big artifacts ---
+audio/*
+!audio/*.py
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# --- Logs / OS / editor ---
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

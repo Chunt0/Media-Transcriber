@@ -1,0 +1,32 @@
+# Media-Transcription runtime dependencies (pinned to a known-good set).
+#
+# NOTE: torch/torchaudio/torchvision must match your CUDA toolkit. The pins
+# below are what this project was built and tested against on an NVIDIA GPU.
+# For a different CUDA version, install the matching torch build first, e.g.:
+#   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu124
+# then `pip install -r requirements.txt`.
+#
+# Easiest path: just run ./setup.sh, which handles this.
+
+# --- Deep learning / GPU ---
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+
+# --- Transcription + alignment ---
+whisperx==3.8.6
+faster-whisper==1.2.1
+ctranslate2==4.7.2
+transformers==4.57.6
+
+# --- Speaker diarization ---
+speechbrain==1.1.0
+scikit-learn==1.9.0
+scipy==1.17.1
+
+# --- Download + slide detection ---
+yt-dlp>=2026.3.17
+opencv-python-headless==4.13.0.92
+
+# --- Core ---
+numpy==2.4.6

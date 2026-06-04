@@ -1,0 +1,74 @@
+# ============================================================================
+#  Media-Transcription configuration
+#  Edit this file, then run:  ./run.sh        (or: .venv-transcribe/bin/python run.py)
+# ============================================================================
+
+[download]
+# What to download for every URL in download.txt:
+#   "video" -> download the full video. Enables slide extraction (for slide
+#              decks / screen recordings). Audio is still transcribed.
+#   "audio" -> download audio only. Faster & smaller. No slides.
+mode = "video"
+
+# Where all results are written (one sub-folder per video).
+output_dir = "output"
+
+# yt-dlp format selectors. Defaults aim for a reasonable 1080p mp4.
+# IMPORTANT: prefer H.264 (avc1) video — OpenCV/ffmpeg can't always decode
+# YouTube's newer AV1 streams, which would break slide detection. The avc1
+# preference is tried first, then we fall back to anything if avc1 is missing.
+video_format = "bestvideo[vcodec^=avc1][height<=1080]+bestaudio/bestvideo[vcodec^=avc01][height<=1080]+bestaudio/best[vcodec^=avc1][height<=1080]/best[height<=1080]/best"
+audio_format = "bestaudio/best"
+
+# Re-download/re-process a video even if it was already finished.
+force = false
+
+# Keep the downloaded video/audio file after processing? Default false deletes
+# it once the transcript + slides are extracted, to save disk on big batches.
+# (A re-run with force=true will simply re-download as needed.)
+keep_media = false
+
+
+[transcribe]
+# Whisper model. "large-v3" is most accurate (already installed).
+# Smaller/faster options: "medium", "small", "base".
+model = "large-v3"
+
+# "" = auto-detect language. Or force one, e.g. "en", "es", "fr".
+language = ""
+
+# WhisperX batch size. Higher = faster on a big GPU, more VRAM.
+batch_size = 16
+
+
+[diarization]
+# Speaker detection ("who spoke when"):
+#   "off"  -> assume a single speaker (fastest; right for one narrator).
+#   "auto" -> automatically detect how many speakers there are.
+#   <int>  -> force an exact number, e.g.  mode = "2"
+# Default is "off" because the sample playlist is a single narrator. Switch to
+# "auto" for interviews / panels / multi-voice content.
+mode = "off"
+
+# Upper bound on speakers when mode = "auto".
+max_speakers = 6
+
+
+[slides]
+# Only used in download.mode = "video".
+enabled = true
+
+# Seconds between sampled frames. Slides change slowly, so 1s is plenty
+# and keeps detection fast. Lower = more precise slide-change timing.
+sample_interval = 1.0
+
+# Sensitivity of slide-change detection, 0..1 (mean pixel change vs current
+# slide). Higher = less sensitive (fewer slides). Lower = more sensitive.
+threshold = 0.12
+
+# Ignore changes that happen faster than this (seconds). Prevents transient
+# animations / build-ins from being counted as separate slides.
+min_slide_duration = 2.0
+
+# Downscale width (px) used only for change detection (saved frames are full-res).
+resize_width = 480
