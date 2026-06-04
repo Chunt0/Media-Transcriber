@@ -49,6 +49,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.force:
         cfg.download["force"] = True
 
+    # Single-instance lock: two runs sharing one output/ would download into the
+    # same files and corrupt each other's partial downloads. Refuse to start a
+    # second one.
+    out_root = Path(cfg.download["output_dir"])
+    out_root.mkdir(parents=True, exist_ok=True)
+    import fcntl
+    lock_path = out_root / ".run.lock"
+    lock_file = open(lock_path, "w")
+    try:
+        fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print(f"Another run is already in progress (lock: {lock_path.resolve()}).\n"
+              f"Wait for it to finish, or stop it before starting another.")
+        return 1
+
     if args.urls:
         urls = args.urls
     else:
