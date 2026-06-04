@@ -133,7 +133,6 @@ mediatool/
   slides.py            OpenCV slide-change detection
   report.py            merge transcript + slides -> report.md / slides.json
   pipeline.py          per-video + batch orchestration (resume-safe)
-audio/                 original reference scripts (transcribe.py, recluster.py)
 ```
 
 ---

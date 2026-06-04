@@ -31,10 +31,6 @@ output/
 *.part
 *.ytdl
 
-# --- Old reference scripts: keep the .py source, drop their big artifacts ---
-audio/*
-!audio/*.py
-
 # --- Python ---
 __pycache__/
 *.py[cod]

@@ -8,7 +8,8 @@
 #   "video" -> download the full video. Enables slide extraction (for slide
 #              decks / screen recordings). Audio is still transcribed.
 #   "audio" -> download audio only. Faster & smaller. No slides.
-mode = "video"
+mode = "audio"
+
 
 # Where all results are written (one sub-folder per video).
 output_dir = "output"

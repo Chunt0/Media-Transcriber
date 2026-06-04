@@ -10,8 +10,7 @@ Pipeline (all non-gated, no API keys, runs locally on GPU):
        - pick speaker count by silhouette score (auto), or honor a forced count
        - assign every segment to the nearest speaker centroid
 
-This is the proven logic from audio/transcribe.py + audio/recluster.py, wrapped
-in a class so the heavy models load ONCE and are reused across many videos.
+The heavy models are loaded ONCE in this class and reused across many videos.
 """
 from __future__ import annotations
 
